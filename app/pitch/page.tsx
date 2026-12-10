@@ -39,6 +39,10 @@ const SOURCES = {
     href: "https://documentedny.com/2025/10/29/majority-uber-lyft-drivers-deactivated-report-aaldef/",
   },
   gridwise: { label: "Gridwise website, self-reported user count", href: "https://gridwise.io" },
+  shifttracker: { label: "ShiftTracker website: earnings heatmaps and multi-app comparison", href: "https://shifttrackerapp.com/faq" },
+  gigledger: { label: "GigLedger website: earnings, mileage and tax tracking", href: "https://gigledger.org/" },
+  mystro: { label: "Mystro Driver, App Store listing: filters that accept and decline offers", href: "https://apps.apple.com/us/app/mystro-driver/id1524407919" },
+  reinstara: { label: "Reinstara: how it works (appeals written from the deactivation notice)", href: "https://reinstara.com/how-it-works" },
 };
 
 const LAWS = [
@@ -106,13 +110,14 @@ const y = (text = "Yes"): Cell => ({ mark: "yes", text });
 const n = (text = "None found"): Cell => ({ mark: "no", text });
 const s = (text: string): Cell => ({ mark: "some", text });
 
-const COMPETITION: { row: string; cells: [Cell, Cell, Cell, Cell] }[] = [
-  { row: "Best times per app, from the worker's own trips", cells: [y(), n("No data"), n("No"), y()] },
-  { row: "City-wide demand from pooled trips", cells: [y(), n("No"), n("No"), s("Once a city has users")] },
-  { row: "Standing against each platform's rules", cells: [n(), n("No data"), n("No"), y()] },
-  { row: "A warning before a deactivation line", cells: [n(), n("No"), n("No"), y()] },
-  { row: "Advice that weighs pay against account risk", cells: [n(), s("Only if pasted in"), n("No"), y()] },
-  { row: "An appeal answering the platform's message", cells: [n(), s("Generic, no evidence"), y("Yes, days and fees"), y("Within the hour")] },
+const COMPETITION: { row: string; cells: [Cell, Cell, Cell, Cell, Cell] }[] = [
+  { row: "Best times per app, from the worker's own trips", cells: [y("Yes, heatmaps"), n(), n(), n("No data"), y()] },
+  { row: "City-wide demand from pooled trips", cells: [s("Gridwise"), n(), n(), n("No"), s("Once a city has users")] },
+  { row: "Standing against each platform's rules", cells: [n(), n(), n(), n("No data"), y()] },
+  { row: "A warning before a deactivation line", cells: [n(), n(), n(), n("No"), y()] },
+  { row: "Advice that weighs pay against account risk", cells: [n(), n("Filters on pay only"), n(), s("Only if pasted in"), y()] },
+  { row: "Evidence kept while you work", cells: [s("Trips and miles, for taxes"), n(), n("Starts from the notice"), n("No"), y("Every trip, from day one")] },
+  { row: "An appeal answering the platform's message", cells: [n(), n(), y("Yes, after deactivation"), s("Generic, no evidence"), y("Within the hour, with proof")] },
 ];
 
 export default function PitchPage() {
@@ -579,27 +584,34 @@ function Model() {
 }
 
 function Competition() {
-  const heads = ["Earnings apps (Gridwise, Solo)", "General AI chatbots", "Lawyers and worker groups", "Shiftsure"];
+  const heads = [
+    "Earnings trackers (Gridwise, ShiftTracker, GigLedger)",
+    "Multi-app automation (Mystro)",
+    "Appeal writers (Reinstara)",
+    "General AI chatbots",
+    "Shiftsure",
+  ];
+  const last = heads.length - 1;
   return (
     <Block>
       <Chapter
         id="competition"
-        title="Others track pay or write letters. No one joins them up."
+        title="Others track pay, automate apps or write letters. No one joins them up."
         lead={
           <p>
-            Earnings apps win on pooled earnings data, and we&apos;d rather partner with them than
-            fight them. A general chatbot can write a letter, but it has none of the worker&apos;s
-            numbers and no rules library behind it.
+            Our search turned up five products that touch part of this. Each solves one piece. None
+            tracks a worker&apos;s standing against each platform&apos;s rules, and that is the piece
+            that ties earning more to keeping the account.
           </p>
         }
       />
       <div className="mt-12 overflow-x-auto rounded-lg bg-paint">
-        <table className="w-full min-w-[820px] text-left">
+        <table className="w-full min-w-[960px] text-left">
           <thead className="border-b border-curb">
             <tr>
               <th scope="col" className="px-5 py-4"><span className="sr-only">Capability</span></th>
-              {heads.map((h) => (
-                <th key={h} scope="col" className={`px-5 py-4 font-extrabold ${h === "Shiftsure" ? "bg-sign-pale" : ""}`}>
+              {heads.map((h, i) => (
+                <th key={h} scope="col" className={`px-5 py-4 align-bottom font-extrabold ${i === last ? "bg-sign-pale" : ""}`}>
                   {h}
                 </th>
               ))}
@@ -610,7 +622,7 @@ function Competition() {
               <tr key={r.row}>
                 <th scope="row" className="px-5 py-3.5 font-semibold">{r.row}</th>
                 {r.cells.map((c, i) => (
-                  <td key={i} className={`px-5 py-3.5 ${i === 3 ? "bg-sign-pale" : ""}`}>
+                  <td key={i} className={`px-5 py-3.5 ${i === last ? "bg-sign-pale" : ""}`}>
                     <Mark cell={c} />
                   </td>
                 ))}
@@ -621,8 +633,32 @@ function Competition() {
       </div>
       <p className="mt-3 text-sm text-asphalt-soft">
         &ldquo;None found&rdquo; means our research turned up no such feature; we haven&apos;t tested
-        every competitor&apos;s app. To verify before sharing outside the team.
+        each product. Sources at the end of the page. To verify before sharing outside the team.
       </p>
+
+      <h3 className="mt-16 text-2xl font-extrabold">Why Shiftsure stands out</h3>
+      <div className="mt-8 grid gap-8 md:grid-cols-2">
+        <Point title="Earnings and standing in one place">
+          Earnings trackers tell a worker what they made. Shiftsure tells them which app to open
+          next and what it will do to their standing on every app, because it is the only one of
+          these that knows each platform&apos;s rules.
+        </Point>
+        <Point title="Proof gathered before it's needed">
+          Appeal writers like Reinstara start once the worker is deactivated, from the notice and
+          whatever the worker can remember. Shiftsure has been keeping the evidence log since day
+          one, so the letter cites real trips, times and waits.
+        </Point>
+        <Point title="Advice that won't cost the account">
+          Mystro accepts and declines offers on the worker&apos;s behalf, filtering on pay. Shiftsure
+          never touches the account. It advises, and its plan checks standing before it suggests
+          taking on more.
+        </Point>
+        <Point title="Before, during and after a deactivation">
+          The others each cover one moment: the shift, the tax return, or the appeal. Shiftsure
+          covers all of them for the same worker, so every week of use makes the warning earlier
+          and the appeal stronger.
+        </Point>
+      </div>
     </Block>
   );
 }
@@ -642,7 +678,7 @@ function Moat() {
           the brief every AI answer is built on.
         </Point>
         <Point title="Appeal outcomes">
-          Which letters get accounts back, by platform, city and stated reason. No one else collects
+          Which letters get accounts back, by platform, city and stated reason. We found no one else tracking
           this, and each appeal makes the next one better.
         </Point>
         <Point title="Trust by design">
